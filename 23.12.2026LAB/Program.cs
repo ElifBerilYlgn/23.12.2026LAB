@@ -1,0 +1,90 @@
+﻿using System;
+
+class InvalidPriceException : Exception
+{
+    public InvalidPriceException(string message) : base(message)
+    {
+    }
+}
+
+class Product
+{
+    private decimal price;
+
+    public string Name { get; set; }
+
+    public decimal Price
+    {
+        get
+        {
+            return price;
+        }
+        set
+        {
+            if (value <= 0)
+            {
+                throw new InvalidPriceException("Price must be positive.");
+            }
+
+            price = value;
+        }
+    }
+
+    public Product(string name, decimal price)
+    {
+        Name = name;
+        Price = price;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        
+        Console.WriteLine("Task 1: Safe Division Calculator");
+
+        try
+        {
+            Console.Write("First number: ");
+            int a = int.Parse(Console.ReadLine()!);
+
+            Console.Write("Second number: ");
+            int b = int.Parse(Console.ReadLine()!);
+
+            Console.WriteLine($"Result: {a / b}");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Please enter a valid number.");
+        }
+        catch (DivideByZeroException)
+        {
+            Console.WriteLine("Cannot divide by zero.");
+        }
+        finally
+        {
+            Console.WriteLine("Done.");
+        }
+
+        Console.WriteLine();
+
+       
+        Console.WriteLine("Task 2: Product Price Validation");
+
+        Product product = new Product("Book", 50);
+
+        Console.WriteLine($"Product: {product.Name} - {product.Price} TL");
+
+        try
+        {
+            product.Price = -10;
+        }
+        catch (InvalidPriceException ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+
+        Console.WriteLine($"Current price: {product.Price} TL");
+    }
+}
